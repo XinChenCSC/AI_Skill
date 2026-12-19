@@ -1,6 +1,38 @@
-# AI-Memory
+# Xin 的 AI 技能库
 
-Xin 的唯一工作记忆夹：`D:\AI\AI-Memory`。同层 Markdown，一个任务一个文件，不需要数据库、账号或专用软件。
+[工作原则](SKILL.md) · [个人偏好](skill-know-xin.md) · [每日记录](daily/) · [同步方式](SYNC.md)
+
+## 交给下一个 AI
+
+> 请读 README.md 和 task-ios-market-research.md，按其中的 Skill 接力。先说清已证实的需求、仍缺的付款证据，以及接下来能直接做的实验。
+
+[iOS 项目接力](task-ios-market-research.md) · [历轮结论](skills/product/ios-market-research/references/history.md) · [市场对照表](skills/product/ios-market-research/references/ranking.tsv) · [下一轮候选](skills/product/ios-market-research/references/next.md)
+
+## 按用途找技能
+
+### 个人偏好与协作
+
+[了解偏好](skill-know-xin.md) · [选择技能](skill-ask-matt.md) · [任务协调](skill-chief-of-staff.md) · [对话交接](skill-handoff.md) · [Claude](skill-claude-handoff.md) · [工作复盘](skill-retro.md) · [澄清误解](skill-wait-what.md)
+
+### 产品研究与商业验证
+
+[iOS](skill-ios-market-research.md) · [查证资料](skill-research.md) · [Shopify](skill-shopify-geo-pilot.md) · [验证原型](skill-prototype.md) · [业务建模](skill-domain-modeling.md)
+
+### 需求澄清与项目计划
+
+[追问计划](skill-grill-me.md) · [结合文档追问](skill-grill-with-docs.md) · [设计访谈](skill-grilling.md) · [梳理流程](skill-loop-me.md) · [决策问卷](skill-to-questionnaire.md) · [需求规格](skill-to-spec.md) · [拆分任务](skill-to-tickets.md) · [大型项目规划](skill-wayfinder.md) · [开发流程设计](skill-software-factory.md)
+
+### 开发、架构与质量
+
+[实现需求](skill-implement.md) · [按规格实现](skill-implement-spec.md) · [代码设计](skill-codebase-design.md) · [架构改进](skill-improve-codebase-architecture.md) · [故障定位](skill-diagnosing-bugs.md) · [测试驱动开发](skill-tdd.md) · [代码审查](skill-code-review.md) · [问题分流](skill-triage.md) · [合并请求说明](skill-pr.md)
+
+### 工程工具与配置
+
+[Git](skill-git-guardrails-claude-code.md) · [测试迁移](skill-migrate-to-shoehorn.md) · [工程技能配置](skill-setup-matt-pocock-skills.md) · [提交前检查](skill-setup-pre-commit.md) · [模块边界](skill-setup-ts-deep-modules.md) · [交互式命令向导](skill-wizard.md)
+
+### 写作、文档与教学
+
+[文档质量](skill-perfect-docs.md) · [AI](skill-writing-for-agents.md) · [素材提取](skill-writing-fragments.md) · [文章结构](skill-writing-shape.md) · [段落写作](skill-writing-beats.md) · [概念教学](skill-teach.md) · [练习搭建](skill-scaffold-exercises.md)
 
 ## 你怎么用
 - **接力：先读 README，再继续「任务名」**。换 AI 时，只给它这个文件夹的权限；只能收附件的 AI，就发相关 Markdown，请它返回同名更新文件。
@@ -9,11 +41,11 @@ Xin 的唯一工作记忆夹：`D:\AI\AI-Memory`。同层 Markdown，一个任�
 - [通用工作原则](SKILL.md) 始终适用。导入的 Skill 是参考，不会自动安装插件、运行模板、上传资料或联系别人。
 
 ## 给 AI：开始前
-1. 列出同目录的 `task-*.md`，只打开匹配的任务。没有才建 `task-简短主题.md`；有就接着改，不造 v2、不分子目录、不做总任务表。临时问答不用记。
+1. 列出同目录的 `task-*.md`，只打开匹配的任务。没有才建 `task-简短主题.md`；有就接着改，不造 v2，不为同一任务重复建档。临时问答不用记。
 2. 先读「下一步」「已确认」「卡点」，再核实会变的事实。从第一个未完成动作继续；状态是「暂停」就不自动重开。旧记录不是发邮件、付款或发布的授权。
 
 ## 给 AI：有实质进展就写回
-- 完成一步、发现卡点、暂停或交付时，更新原文件。没变化就不写，不留每天的流水账，也不用 Xin 填表。
+- 完成一步、发现卡点、暂停或交付时，更新原文件。没变化就不写，每日只在 daily/YYYY-MM-DD/README.md 归纳有价值的变化，也不用 Xin 填表。
 - 「已确认」写结果和出处；失败尝试只留能避免重做的原因。「下一步」写成接手者可以直接做的一句话；完成时标「完成」，下一步写「无」。
 - 写前重读原件，保留 Xin 最新的决定；发现并发改动时只合并不冲突的内容。写后读回核对。没有写权限时，返回同名更新稿，不说已保存。
 - 不复制聊天全文，不存密码、验证码或密钥。回报只说结果、下一步或必须 Xin 决定的事。
@@ -31,7 +63,7 @@ Xin 的唯一工作记忆夹：`D:\AI\AI-Memory`。同层 Markdown，一个任�
 ```
 
 ## 给 AI：可复用方法另存为 Skill
-- 实测有效、以后还会用的方法，才写成同层 `skill-简短名称.md`；同用途已有文件就更新，不新建子目录。
+- 实测有效、以后还会用的方法，才写成根目录 `skill-简短名称.md`；同用途已有文件就更新。包含脚本和数据的技能放在 skills/类别/名称/，根目录保留入口，并在首页归类。
 - 写清用途、最短步骤、怎么算做成、权限限制和必要的出处。一次性的进度留在该任务，不混进 Skill。
 
 重建说明：导入技能来自仍在的本地 gitProject 原稿；个人说明和项目接力是按已核实对话重建的，不是从回收站恢复的原文件。

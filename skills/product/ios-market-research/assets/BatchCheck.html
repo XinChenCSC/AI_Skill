@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Batch Check · Local order review</title>
+<style>*{box-sizing:border-box}body{max-width:1040px;margin:4% auto;background:#f4f2eb;color:#18372e;padding:18px;font:16px/1.55 system-ui}h1{font-size:clamp(34px,7vw,64px);line-height:1;margin:22px 0}h2{font-size:18px;margin:0 0 8px}section{background:white;border-radius:14px;padding:17px;margin:16px 0;overflow:auto}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,input{font:inherit;padding:10px;margin:4px;max-width:100%}button{color:white;background:#1d594c;border:none;border-radius:8px;cursor:pointer}textarea{display:block;width:100%;font:14px/1.7 monospace;min-height:170px;border:1px solid #bccac4;border-radius:7px;padding:12px;white-space:pre;overflow:auto}small{color:#486057}table{width:100%;text-align:left;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:8px;overflow-wrap:anywhere}.bad{color:#973414;font-weight:700}#status{font-size:21px;font-weight:bold}#status:empty{display:none}#first{letter-spacing:2px;font-size:13px} @media(max-width:740px){.cols{display:block}}@media print{button,.cols,#help{display:none}section{overflow:visible}body{background:white;margin:0}tr{break-inside:avoid}}</style>
+<div id=first>FIELD TEST　/　10　 ·　 OFFLINE</div><h1>Batch Check</h1>
+<p>Compare a final order with a packing list, or a parts list with actual output. No upload, sign-in or storage. Use one order per check.</p>
+<div id=help><button id=wear>Apparel example</button><button id=wood>Cabinet example</button><button id=reset>Clear example / data</button>
+<p>Paste four columns from a spreadsheet, tabs or plain commas, without headers or quotes. Use positive whole quantities or zero. Keep codes, case, units, orientation and variants identical. Use a dash for an unused field. Repeat rows for split deliveries.</p></div>
+<label>Job reference <input id=job placeholder="Optional reference"></label><p id=fmt></p>
+<div class=cols><section><h2>01　Expected</h2><textarea id=a spellcheck=false aria-label="Expected lines"></textarea></section><section><h2>02　Received or produced</h2><textarea id=b spellcheck=false aria-label="Actual lines"></textarea></section></div>
+<section><div id=status aria-live=polite></div><div id=results></div><p id=note></p><button id=print disabled>Print / Save PDF</button></section>
+<small>Review aid only. This compares entered quantities, not physical contents, dimensions or layout feasibility. Identical keys are summed. Repeated rows may be duplicates. Check against source documents before accepting deliveries or releasing work. Example data are fictional. Print before closing.</small>
+<script>
+function compare(left,right){
+const m=new Map(),counts=[0,0]
+for(let [side,input] of [left,right].entries()){
+let label=side?'Actual':'Expected'
+if(!input.trim())throw Error(label+' list is empty.')
+input.split(/\r?\n/).forEach((line,i)=>{
+if(!line.trim())return
+let row=line.split(line.includes('\t')?'\t':',').map(x=>x.trim()),q=row.pop()
+if(row.length!==3||row.some(x=>!x)||line.includes('"')||!/^\d{1,8}$/.test(q))throw Error(label+' line '+(i+1)+': check four columns, no headings or quotes, whole quantities only.')
+let key=JSON.stringify(row),a=m.get(key)||{row,num:[0,0],n:[0,0]}
+a.num[side]+=Number(q);a.n[side]++;counts[side]+=Number(q);m.set(key,a)
+})
+}
+let items=[...m.values()].map(a=>({...a,diff:a.num[1]-a.num[0]})).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff))
+return {items,counts,short:items.reduce((s,x)=>s+Math.max(0,-x.diff),0),extra:items.reduce((s,x)=>s+Math.max(0,x.diff),0)}
+}
+const el=k=>document.getElementById(k)
+let names,edited=false
+function sample(kind){
+if(edited&&!confirm('Replace the current lists?'))return
+edited=false
+names=kind==='wood'?['Part ID','Material & thickness','Size & grain']:['Style','Color','Size']
+el('fmt').textContent=[...names,'Qty'].join('　 /　 ')
+el('a').value=kind==='wood'?'A01,Oak18,720x300-L,2\nB02,Oak18,450x300-L,4':'T01,Black,M,24\nT01,Black,L,12\nH02,Navy,S,6'
+el('b').value=kind==='wood'?'A01,Oak18,720x300-L,2\nB02,Oak18,450x300-L,3\nB02,Oak18,450x300-W,1':'T01,Black,M,10\nT01,Black,M,12\nT01,Black,L,14\nH02,Navy,S,6'
+el('job').value='Example / '+kind;render()}
+function render(){
+let results=el('results'),status=el('status');results.replaceChildren();el('note').textContent='';el('print').disabled=true
+try{let x=compare(el('a').value,el('b').value)
+status.textContent=x.counts[0]+' expected · '+x.counts[1]+' actual · '+x.short+' short · '+x.extra+' extra'
+let table=document.createElement('table')
+function row(vals,heading=false,bad=false){let tr=table.insertRow();if(bad)tr.className='bad';for(let val of vals){let cell=document.createElement(heading?'th':'td');cell.textContent=val;tr.append(cell)}}
+row([...names,'Expected','Actual','Check'],true)
+for(let item of x.items)row([...item.row,...item.num,(item.diff<0?'Short '+(-item.diff):item.diff?'Extra '+item.diff:'Match')+(Math.max(...item.n)>1?' · repeated':'')],false,item.diff!==0)
+results.append(table);el('note').textContent=x.items.some(i=>Math.max(...i.n)>1)?'Confirm repeated rows represent separate quantities.':'Verify similar codes manually.';el('print').disabled=false
+}catch(e){status.textContent=e.message}}
+el('wear').onclick=()=>sample('apparel');el('wood').onclick=()=>sample('wood');el('print').onclick=()=>window.print();el('reset').onclick=()=>{if(edited&&!confirm('Clear the current job?'))return;for(let k of ['a','b','job'])el(k).value='';edited=false;render()};document.oninput=()=>{edited=true;render()};sample('apparel')
+</script></html>
