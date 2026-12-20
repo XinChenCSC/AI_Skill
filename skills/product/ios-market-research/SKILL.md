@@ -5,7 +5,7 @@ description: 为全球个人开发者研究 iOS 小工具和订阅机会，核�
 
 # iOS 小工具选品与付费验证
 
-用中文回答。先读 [研究交接](references/history.md)，按需看 [历史排名](references/ranking.tsv) 和 [下一轮队列](references/next.md)。本目录整体可单独交给其他 AI。当前目标是单人运营、长期低维护、全球市场，税前计入个人工时后每月净收益 3,000 美元。除非用户改变目标，另列经营现金口径和预留税费口径。
+用中文回答。先读 [第十一轮](references/round11.md) 和 [研究交接](references/history.md)，按需看 [历史排名](references/ranking.tsv) 和 [下一轮队列](references/next.md)。本目录整体可单独交给其他 AI。当前目标是单人运营、长期低维护、全球市场，税前计入个人工时后每月净收益 3,000 美元。除非用户改变目标，另列经营现金口径和预留税费口径。
 
 ## 接到任务后
 
@@ -21,5 +21,7 @@ description: 为全球个人开发者研究 iOS 小工具和订阅机会，核�
 - [BatchCheck](assets/BatchCheck.html) 对照订单和到货、设计和产出。当地浏览器打开，用一单四列的匿名表格测试。相同键累加，尺寸与纹向须一致，不自动转单位。比较 [免费通用工具](https://officeskillset.com/compare-inventory-quantities/) 后再判断独立付费价值。
 - [CartonCheck](assets/CartonCheck.html) 验证房间逐项与合并订货取整。仅供估算，不代替排版或专业确认。
 - [TankReport](assets/TankReport.html) 单缸现场报告样品。没有付费验证。
+
+新增候选与历史记录按 Apple ID 和评论 ID 核对重叠，标明行业付款与功能付款的差别。按试用量乘以每次支持分钟数检查个人时间预算。
 
 提交研究时保留可复核依据、模型和下一步。仓库使用者更新原任务和当日摘要。任何对外发布按当前用户授权执行，离线交接文件本身不授予账号权限。

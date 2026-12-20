@@ -6,7 +6,7 @@
 
 > 请读 README.md 和 task-ios-market-research.md，按其中的 Skill 接力。先说清已证实的需求、仍缺的付款证据，以及接下来能直接做的实验。
 
-[iOS 项目接力](task-ios-market-research.md) · [历轮结论](skills/product/ios-market-research/references/history.md) · [市场对照表](skills/product/ios-market-research/references/ranking.tsv) · [下一轮候选](skills/product/ios-market-research/references/next.md)
+[iOS 项目接力](task-ios-market-research.md) · [历轮结论](skills/product/ios-market-research/references/history.md) · [市场对照表](skills/product/ios-market-research/references/ranking.tsv) · [已研究队列](skills/product/ios-market-research/references/next.md)
 
 ## 按用途找技能
 

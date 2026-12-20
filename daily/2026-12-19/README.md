@@ -4,12 +4,16 @@
 
 Xin 要求将累计研究整理为可移交的技能。以 AI_Skill 为共享库，按用途分类，日更按日期保存学习和交流摘要。保留旧文件地址，新增 [同步约定](../../SYNC.md)。
 
+继续第十一轮，保留原榜快照并区分行业收入和单功能收入。
+
 ## 学到的东西与来源
 
 - [PlanTally](https://apps.apple.com/gb/app/plantally-material-estimator/id6836345145) 已覆盖地板两种取整，[Ticket Reader](https://hpcshare.com/apps/sale-ticket) 已按张核对票据。旧榜单需降级。
 - [Printavo 创始人披露](https://bruceackerman.substack.com/p/tips-bootstrapping-to-1m-arr-and-beyond-d65a29860a4c) 不能直接证明独立核对功能的收入。[BatchCheck](../../skills/product/ios-market-research/assets/BatchCheck.html) 演示总数一致但不同尺码发生错配。
 - [十轮研究与反证](../../skills/product/ios-market-research/references/history.md) 已按数据来源拆分。收入模型另计时间与持续获客。
 
+- [第十一轮](../../skills/product/ios-market-research/references/round11.md) 复核原前三，咖啡仅测混单，增加试用支持工时检查。
+
 ## 未验证与下一步
 
-没有实际成交或续费数据。下一项任务由 Xin 交给接手 AI，见 [任务状态](../../task-ios-market-research.md)。
+没有实际成交或续费数据。优先做匿名订单复用测试，见 [任务状态](../../task-ios-market-research.md)。

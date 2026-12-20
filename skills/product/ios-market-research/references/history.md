@@ -1,6 +1,6 @@
-# 十轮决策记录
+# 十一轮决策记录
 
-研究截至 2026-12-19。轮次是研究顺序，不代表连续十天。当前未选择正式开发项目，没有本项目真实付费用户、实测获客成本或续费率数据。先验证客户下一单是否愿意再用。
+研究截至 2026-12-19。轮次是研究顺序，不代表连续多天。当前未选择正式开发项目，没有本项目真实付费用户、实测获客成本或续费率数据。先验证客户下一单是否愿意再用。
 
 ## 历史范围和变化
 
@@ -15,7 +15,8 @@
 | 7 | PoolProof 与 TreeQuote 获优先验证。[Skimmer 创始人](https://saasclub.io/podcast/usage-based-pricing-ron-hash-skimmer/) 披露历史商业和社区获客经验。 | 平台收入不等于新功能收入，早期获客要计算人工。 |
 | 8 | TreeQuote、PestProof、RanchLedger 居前。[ZapRoute](https://zaprouteapp.com/manual/) 已有漏访、失败标记与重试。 | 不能依赖读取另一款 App 的私有记录。 |
 | 9 | FloorCheck 先做本地计算样品，另测标牌复勘与石材交接。[MeasureSquare](https://measuresquare.com/pricing/mobile/) 有专业年价。 | 专业全套的报价不能直接移给一个小功能。 |
-| 10 | [86 个方向](ranking.tsv) 优先 OrderCheck、CutCheck、TreeQuote。复核发现 [PlanTally](https://apps.apple.com/gb/app/plantally-material-estimator/id6836345145) 覆盖按房间和同规格合并取整，[Ticket Reader](https://hpcshare.com/apps/sale-ticket) 当时每张 1 美元，FloorCheck 降至第六、RanchLedger 第八。 | 两款原型均未预售。差评未在最新版本复现的要标记。 |
+| 10 | [86 个方向](ranking-10.tsv) 优先 OrderCheck、CutCheck、TreeQuote。复核发现 [PlanTally](https://apps.apple.com/gb/app/plantally-material-estimator/id6836345145) 覆盖按房间和同规格合并取整，[Ticket Reader](https://hpcshare.com/apps/sale-ticket) 当时每张 1 美元，FloorCheck 降至第六、RanchLedger 第八。 | 两款原型均未预售。差评未在最新版本复现的要标记。 |
+| 11 | [新榜与调查依据](round11.md) 咖啡跨渠道分装进入第三，TreeQuote 第四。 | 无实际续费或渠道转化。 |
 
 ## 最重要的三次实验
 
@@ -29,4 +30,4 @@
 
 ## 如何查证
 
-ranking.tsv 含优先级、工作流、渠道和停止条件。sourceRound 为数据来源范围。competitors.tsv 汇总第 5 至 10 轮，可按 appId 查找，重复观测不能累加。evidence.tsv 只保留评论编号和地区等索引，动态 RSS 首页可能滚动，不承诺能找回旧评论。原始评论及本地目录未公开。此前没有完整的 Google Trends 和 YouTube 评论时间序列。历史排名含主观判断，不作成功率。
+ranking.tsv 含优先级、工作流、渠道和停止条件。sourceRound 为数据来源范围。competitors.tsv 汇总第 5 至 11 轮，可按 appId 查找，重复观测不能累加。evidence.tsv 只保留评论编号和地区等索引，动态 RSS 首页可能滚动，不承诺能找回旧评论。原始评论及本地目录未公开。此前没有完整的 Google Trends 和 YouTube 评论时间序列。历史排名含主观判断，不作成功率。
