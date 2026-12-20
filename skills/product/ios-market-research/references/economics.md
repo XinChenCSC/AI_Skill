@@ -6,4 +6,6 @@
 
 [Apple 小企业计划](https://developer.apple.com/app-store/small-business-program/) 的 15% 需符合资格。[RevenueCat](https://www.revenuecat.com/state-of-subscription-apps) 的 30.7% 是历史非 AI 年订阅基准。固定费含假设 100 美元与 [开发者年费](https://developer.apple.com/programs/whats-included/) 分摊。其余费率、获客、工时、25% 预留及目标价均为测试输入。人工不得同时计入现金获客成本和工时。
 
-默认结果为经营 417 户、含工时 497 户、加预留 658 户、第 24 月达标每月新增 33 户。用 [压力测试](stress.tsv)、[增长模拟](growth.tsv) 及 [109 项情景](scenarios.tsv) 核对。低价工具另测低服务成本与自然获客。实测前不要声称能被动月赚 3,000 美元。
+默认结果为经营 417 户、含工时 497 户、加预留 658 户、第 24 月达标每月新增 33 户。用 [压力测试](stress.tsv)、[增长模拟](growth.tsv) 及 [132 项情景](scenarios.tsv) 核对。低价工具另测低服务成本与自然获客。实测前不要声称能被动月赚 3,000 美元。
+
+[第十二轮压力测试](sensitivity12.tsv) 中 minCumulative 为逐月确认利润累计最低点，未含开发成本。试用按 10% 转化，支持分配一半工时。

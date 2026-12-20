@@ -1,6 +1,6 @@
 # 第十一轮 · 2026-12-19
 
-[总榜与每项来源](ranking.tsv) · [上轮快照](ranking-10.tsv) · [检索记录](queries11.tsv) · [应用观察](competitors.tsv) · [评论定位](evidence.tsv) · [模型](economics.md) · [情景](scenarios.tsv)
+[总榜与每项来源](ranking-11.tsv) · [上轮快照](ranking-10.tsv) · [检索记录](queries11.tsv) · [应用观察](competitors.tsv) · [评论定位](evidence.tsv) · [模型](economics.md) · [情景](scenarios.tsv)
 
 ## 决策
 

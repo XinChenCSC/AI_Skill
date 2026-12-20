@@ -1,0 +1,32 @@
+query	results	url
+bar inventory	37	https://itunes.apple.com/search?country=us&term=bar%20inventory&entity=software&limit=40
+brewery management	35	https://itunes.apple.com/search?country=us&term=brewery%20management&entity=software&limit=40
+catering equipment rental	38	https://itunes.apple.com/search?country=us&term=catering%20equipment%20rental&entity=software&limit=40
+coffee roaster	40	https://itunes.apple.com/search?country=us&term=coffee%20roaster&entity=software&limit=40
+cold chain temperature	32	https://itunes.apple.com/search?country=us&term=cold%20chain%20temperature&entity=software&limit=40
+container tracking	37	https://itunes.apple.com/search?country=us&term=container%20tracking&entity=software&limit=40
+cutlist optimizer	40	https://itunes.apple.com/search?country=us&term=cutlist%20optimizer&entity=software&limit=40
+dress rental	35	https://itunes.apple.com/search?country=us&term=dress%20rental&entity=software&limit=40
+dumpster rental	37	https://itunes.apple.com/search?country=us&term=dumpster%20rental&entity=software&limit=40
+equipment rental	37	https://itunes.apple.com/search?country=us&term=equipment%20rental&entity=software&limit=40
+food cost invoice	37	https://itunes.apple.com/search?country=us&term=food%20cost%20invoice&entity=software&limit=40
+gas cylinder tracking	38	https://itunes.apple.com/search?country=us&term=gas%20cylinder%20tracking&entity=software&limit=40
+hydroponic farm	39	https://itunes.apple.com/search?country=us&term=hydroponic%20farm&entity=software&limit=40
+instrument rental	38	https://itunes.apple.com/search?country=us&term=instrument%20rental&entity=software&limit=40
+keg deposit	30	https://itunes.apple.com/search?country=us&term=keg%20deposit&entity=software&limit=40
+keg tracking	37	https://itunes.apple.com/search?country=us&term=keg%20tracking&entity=software&limit=40
+linen rental	35	https://itunes.apple.com/search?country=us&term=linen%20rental&entity=software&limit=40
+marginedge	33	https://itunes.apple.com/search?country=us&term=marginedge&entity=software&limit=40
+marine service	35	https://itunes.apple.com/search?country=us&term=marine%20service&entity=software&limit=40
+meat yield	39	https://itunes.apple.com/search?country=us&term=meat%20yield&entity=software&limit=40
+mobile tire service	38	https://itunes.apple.com/search?country=us&term=mobile%20tire%20service&entity=software&limit=40
+pallet tracking	39	https://itunes.apple.com/search?country=us&term=pallet%20tracking&entity=software&limit=40
+plant nursery inventory	38	https://itunes.apple.com/search?country=us&term=plant%20nursery%20inventory&entity=software&limit=40
+printavo	39	https://itunes.apple.com/search?country=us&term=printavo&entity=software&limit=40
+restaurant invoices	39	https://itunes.apple.com/search?country=us&term=restaurant%20invoices&entity=software&limit=40
+scaffold inventory	36	https://itunes.apple.com/search?country=us&term=scaffold%20inventory&entity=software&limit=40
+seafood wholesale	39	https://itunes.apple.com/search?country=us&term=seafood%20wholesale&entity=software&limit=40
+tool tracking	38	https://itunes.apple.com/search?country=us&term=tool%20tracking&entity=software&limit=40
+vending management	37	https://itunes.apple.com/search?country=us&term=vending%20management&entity=software&limit=40
+wholesale flowers	37	https://itunes.apple.com/search?country=us&term=wholesale%20flowers&entity=software&limit=40
+wine production	39	https://itunes.apple.com/search?country=us&term=wine%20production&entity=software&limit=40

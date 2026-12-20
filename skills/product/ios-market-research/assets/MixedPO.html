@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>混箱核对实验</title><style>body{max-width:850px;margin:auto;padding:5%;background:#f3f7f5;color:#174239;font:17px/1.6 system-ui}textarea,pre{padding:15px;width:100%;box-sizing:border-box;border:1px solid #9ba;background:white;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}button{font:inherit;background:#07594b;color:white;padding:10px 20px;border:0;border-radius:8px}</style>
+<h1>OrderCheck · 混箱核对</h1>只在本机计算。请用虚构数据。每行用逗号或制表符分隔，不加表头。货号必须包含款、色、码且两表完全一致。输入本批待收余额和本次到货总数，部分交货仅显示本批差额。
+<p>采购单号，货号，件数</p><textarea id="po" rows="5">A01,T白M,12
+B02,T白M,8
+A01,T白L,10</textarea>
+<p>货号，件数</p><textarea id="box" rows="4">T白M,15
+T白L,15</textarea>
+<button id="go">核对混箱</button><pre id="result" aria-live="polite"></pre>同一采购单的重复货号累加。多单共用货号时不自动分配。核对后由收货人确认订单归属，未写回采购系统。
+<script>
+function compare(a,b){
+let m=new Map(),total=0,got=0
+for(let [s,n] of [[a,3],[b,2]])for(let [i,line] of s.trim().split(/\r?\n/).entries()){
+let p=line.split(/[,\t]/).map(t=>t.trim()),qty=Number(p.at(-1)),sku=p.at(-2)
+if(p.length!==n||p.some(t=>!t)||!/^\d+$/.test(p.at(-1))||!Number.isSafeInteger(qty)||qty<=0)throw Error((n===3?'采购':'到货')+'第'+(i+1)+'行格式或数量错误')
+if(!m.has(sku))m.set(sku,{o:new Map(),q:0,r:0})
+let x=m.get(sku)
+if(n===3){x.o.set(p[0],(x.o.get(p[0])||0)+qty);x.q+=qty;total+=qty}else{x.r+=qty;got+=qty}
+if(!Number.isSafeInteger(total+got))throw Error('件数过大')
+}
+return ['应收 '+total+'　到货 '+got,...Array.from(m,([k,x])=>k+'　'+(x.q>x.r?'少 '+(x.q-x.r):x.r>x.q?'多 '+(x.r-x.q):'相符')+'　'+Array.from(x.o,([id,q])=>id+' × '+q).join(' / ')+(x.o.size>1?'　需人工分配':x.o.size?'':'　单外商品'))].join('\n')
+}
+const el=id=>document.getElementById(id)
+function run(){try{el('result').textContent=compare(el('po').value,el('box').value)}catch(e){el('result').textContent=e.message}}
+el('go').onclick=run;document.oninput=run;run()
+</script></html>
