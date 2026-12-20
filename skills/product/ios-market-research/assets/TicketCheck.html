@@ -1,0 +1,35 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>工料单周结复核</title><style>body{max-width:850px;margin:3% auto;padding:14px;color:#173b37;background:#eff5f2;font:16px/1.6 system-ui}textarea,pre{padding:14px;box-sizing:border-box;width:100%;border:1px solid #b1c8c2;background:white;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}button{background:#12564e;color:white;padding:10px 16px;border:0;border-radius:8px;font:inherit}pre{border-left:6px solid #cc872e}</style>
+<h1>分包工料单 · 周结复核</h1>仅在本机计算。用虚构或脱敏记录，每行用逗号或制表符分隔，不加表头。各单使用相同币种和税前口径。单号应含项目代号。签收不代表批准，未开票不代表未收款。
+<p>工料单号，已批金额（未批用 ?）</p><textarea id=t rows=5>东区-01,1250
+东区-02,?
+西区-01,200
+西区-02,500</textarea>
+<p>唯一发票行号，工料单号，已开金额</p><textarea id=i rows=6>A-1,东区-01,500
+B-1,东区-01,250
+C-1,西区-01,220
+D-1,其他-01,160</textarea>
+<button id=go>复核本周清单</button><pre id=out aria-live=polite></pre>每笔发票行仅关联一张单。重复编号、空行以外的缺项、负数和超过两位小数的金额会中止计算。含冲销、贷项或跨币种的账目需另行复核。
+<script>
+function audit(t,i){
+let m=new Map(),keys=new Set(),fmt=x=>(x/100).toFixed(2),sum=0,out=[]
+function cents(x){if(!/^\d{1,10}(?:\.\d{1,2})?$/.test(x))throw Error('金额格式错误 '+x);return Math.round(Number(x)*100)}
+for(let [data,n] of [[t,2],[i,3]])for(let line of data.split(/\r?\n/)){
+if(!line.trim())continue
+let a=line.split(/[,\t]/).map(x=>x.trim())
+if(a.length!==n||a.some(x=>!x))throw Error('请检查列数或空值 '+line)
+let id=a.at(-2),v=a.at(-1)
+if(n===2){if(m.has(id))throw Error('重复工料单 '+id);m.set(id,{cap:v==='?'?null:cents(v),paid:0})}
+else{if(keys.has(a[0]))throw Error('重复发票行 '+a[0]);keys.add(a[0]);let x=m.get(id),amt=cents(v);if(!x)out.push('无对应单 '+id+' '+fmt(amt));else x.paid+=amt}
+}
+for(let [id,x] of m){
+if(x.cap===null){out.push(id+' 待批，已开 '+fmt(x.paid));continue}
+let d=x.cap-x.paid;sum+=Math.max(0,d);if(!Number.isSafeInteger(sum)||!Number.isSafeInteger(x.paid))throw Error('合计过大')
+out.push(id+' '+(d>0?'已批待开 '+fmt(d):d<0?'超出批准额 '+fmt(-d):'已对齐'))
+}
+return ['待核开票差额 '+fmt(sum)+'（不含待批、超额及无对应单）',...out].join('\n')
+}
+const el=id=>document.getElementById(id)
+function run(){try{el('out').textContent=audit(el('t').value,el('i').value)}catch(e){el('out').textContent=e.message}}
+el('go').onclick=run;document.oninput=run;run()
+</script></html>

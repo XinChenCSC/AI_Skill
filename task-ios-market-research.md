@@ -1,9 +1,9 @@
 # iOS 独立开发选品
-- 状态　第十二轮已完成，未启动外联。
+- 状态　第十三轮已完成，未启动外联。
 - 更新　2026-12-19
 - 目标　全球 iOS 实用工具，个人低维护，持续订阅，月净目标 3,000 美元。
-- 已确认　[第十二轮](skills/product/ios-market-research/references/round12.md) 综合 132 项，先测混箱、餐饮核价、木工漏件。
-- 下一步　先读 [技能](skills/product/ios-market-research/SKILL.md)。若要求产品验证，先复算 [MixedPO](skills/product/ios-market-research/assets/MixedPO.html) 同总数错尺码和跨单缺货案例，再核对多供应商分货与补发是否值得付费。
+- 已确认　[第十三轮](skills/product/ios-market-research/references/round13.md) 综合 155 项，先测混箱、分包工料单和木工漏件。
+- 下一步　读 [技能](skills/product/ios-market-research/SKILL.md)。用 [混箱](skills/product/ios-market-research/assets/MixedPO.html) 和 [工料单](skills/product/ios-market-research/assets/TicketCheck.html) 复算样例，记录整理数据的工时和实际复用。
 - 卡点　未取得真实成交、续订或获客数据。未授权联系商家、代收款或发布应用。
 
 给下一个 AI 的指令

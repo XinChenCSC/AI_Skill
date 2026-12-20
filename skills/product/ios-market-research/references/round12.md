@@ -1,6 +1,6 @@
 # 第十二轮 · 2026-12-19
 
-[132 项总榜与逐项来源](ranking.tsv) · [第十一轮快照](ranking-11.tsv) · [检索](queries12.tsv) · [应用](competitors.tsv) · [评论编号](evidence.tsv) · [情景](scenarios.tsv) · [支持与增长压力测试](sensitivity12.tsv)
+[132 项总榜与逐项来源](ranking-12.tsv) · [第十一轮快照](ranking-11.tsv) · [检索](queries12.tsv) · [应用](competitors.tsv) · [评论编号](evidence.tsv) · [情景](scenarios.tsv) · [支持与增长压力测试](sensitivity12.tsv)
 
 ## 先试什么
 

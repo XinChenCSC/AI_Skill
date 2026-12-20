@@ -8,6 +8,8 @@ Xin 要求将累计研究整理为可移交的技能。以 AI_Skill 为共享库
 
 第十二轮覆盖指定行业并增加三项，完成离线混箱样品。
 
+第十三轮核对指定行业、新增三项并更新优先级。
+
 ## 学到的东西与来源
 
 - [PlanTally](https://apps.apple.com/gb/app/plantally-material-estimator/id6836345145) 已覆盖地板两种取整，[Ticket Reader](https://hpcshare.com/apps/sale-ticket) 已按张核对票据。旧榜单需降级。
@@ -17,6 +19,8 @@ Xin 要求将累计研究整理为可移交的技能。以 AI_Skill 为共享库
 - [第十一轮](../../skills/product/ios-market-research/references/round11.md) 复核原前三，咖啡仅测混单，增加试用支持工时检查。
 
 - [第十二轮](../../skills/product/ios-market-research/references/round12.md) 核对混箱求助与新版收货文档。咖啡已有混合导入，餐厅核价进入前三。
+
+- [第十三轮](../../skills/product/ios-market-research/references/round13.md) 工料单签收不代表获批。用直接竞品价格反推每个试用可承受的获客开支与支持工时。
 
 ## 未验证与下一步
 
