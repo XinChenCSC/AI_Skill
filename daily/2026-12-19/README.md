@@ -10,6 +10,8 @@ Xin 要求将累计研究整理为可移交的技能。以 AI_Skill 为共享库
 
 第十三轮核对指定行业、新增三项并更新优先级。
 
+第十四轮完成指定二十项及三个新增方向，复核旧前三和商业清洁。
+
 ## 学到的东西与来源
 
 - [PlanTally](https://apps.apple.com/gb/app/plantally-material-estimator/id6836345145) 已覆盖地板两种取整，[Ticket Reader](https://hpcshare.com/apps/sale-ticket) 已按张核对票据。旧榜单需降级。
@@ -21,6 +23,8 @@ Xin 要求将累计研究整理为可移交的技能。以 AI_Skill 为共享库
 - [第十二轮](../../skills/product/ios-market-research/references/round12.md) 核对混箱求助与新版收货文档。咖啡已有混合导入，餐厅核价进入前三。
 
 - [第十三轮](../../skills/product/ios-market-research/references/round13.md) 工料单签收不代表获批。用直接竞品价格反推每个试用可承受的获客开支与支持工时。
+
+- [第十四轮](../../skills/product/ios-market-research/references/round14.md) 低价课时工具受获客成本限制。补充演出服错袋实验与美区价格验证。
 
 ## 未验证与下一步
 

@@ -1,6 +1,6 @@
 # 第十三轮 · 2026-12-19
 
-[155 项总榜及逐项来源](ranking.tsv) · [第十二轮快照](ranking-12.tsv) · [本轮队列](next.md) · [检索记录](queries13.tsv) · [应用样本](competitors.tsv) · [评论定位](evidence.tsv) · [620 组情景](scenarios.tsv) · [90 组渠道测算](channels13.tsv)
+[155 项总榜及逐项来源](ranking-13.tsv) · [第十二轮快照](ranking-12.tsv) · [本轮队列](next.md) · [检索记录](queries13.tsv) · [应用样本](competitors.tsv) · [评论定位](evidence.tsv) · [620 组情景](scenarios.tsv) · [90 组渠道测算](channels13.tsv)
 
 ## 产品决策
 
