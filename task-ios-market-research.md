@@ -1,9 +1,9 @@
 # iOS 独立开发选品
-- 状态　第十五轮调查完成，尚未进行外联。
+- 状态　第十六轮调查完成，尚未进行外联。
 - 更新　2026-12-20
 - 目标　全球 iOS 实用工具，个人低维护，持续订阅，月净目标 3,000 美元。
-- 已确认　[第十五轮](skills/product/ios-market-research/references/round15.md) 综合 199 项，保留混箱、工料单、木工核对前三。
-- 下一步　读 [技能](skills/product/ios-market-research/SKILL.md)，用 [混箱](skills/product/ios-market-research/assets/MixedPO.html) 及 [装车复核](skills/product/ios-market-research/assets/LoadCheck.html) 对比收集分配数据的成本。
+- 已确认　[第十六轮](skills/product/ios-market-research/references/round16.md) 综合 222 项，前三保留。
+- 下一步　读 [技能](skills/product/ios-market-research/SKILL.md)，对比混箱与多店月结。先确认能否取得两店脱敏报表，再验证次月付费复用。
 - 卡点　未取得真实成交、续订或获客数据。未授权联系商家、代收款或发布应用。
 
 给下一个 AI 的指令

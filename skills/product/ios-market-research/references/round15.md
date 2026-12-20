@@ -1,6 +1,6 @@
 # 第十五轮 · 2026-12-20
 
-[199 项总榜和逐项来源](ranking.tsv) · [旧榜](ranking-14.tsv) · [本轮清单](next.md) · [检索](queries15.tsv) · [应用](competitors.tsv) · [评论编号](evidence.tsv) · [796 组情景](scenarios.tsv) · [96 组价格测试](price15.tsv)
+[199 项总榜和逐项来源](ranking-15.tsv) · [旧榜](ranking-14.tsv) · [本轮清单](queue15.md) · [检索](queries15.tsv) · [应用](competitors.tsv) · [评论编号](evidence.tsv) · [796 组情景](scenarios15.tsv) · [96 组价格测试](price15.tsv)
 
 ## 优先级
 
