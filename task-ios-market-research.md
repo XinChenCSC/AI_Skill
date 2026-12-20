@@ -1,5 +1,5 @@
 # iOS 独立开发选品
-- 状态　第十四轮已完成，未启动外联。
+- 状态　第十四轮已完成。[第十五轮候选](skills/product/ios-market-research/references/next.md) 已归档，等待下一次指令。未启动外联。
 - 更新　2026-12-19
 - 目标　全球 iOS 实用工具，个人低维护，持续订阅，月净目标 3,000 美元。
 - 已确认　[第十四轮](skills/product/ios-market-research/references/round14.md) 综合 178 项，保留混箱、工料单、木工核对前三。新增演出服分袋原型。
