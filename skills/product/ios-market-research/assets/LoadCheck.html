@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>滤网装车复核</title><style>body{background:#f6f4ed;color:#113e39;font:16px/1.6 system-ui;max-width:850px;margin:4% auto;padding:14px}textarea,pre{box-sizing:border-box;padding:15px;width:100%;font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:white;color:inherit;border:1px solid #acc4be;border-radius:10px}pre{border-left:5px solid #b45a2a}button{padding:10px 17px;font:inherit;background:#135648;color:white;border:0;border-radius:8px}</style>
+<h1>滤网装车复核</h1>在本机比较两份表。每行填站点、机组、完整物料编码、数量，用逗号或制表符分开，不加表头。编码以现有物料表为准。相同记录累加。只核数量和归属，不能据此判断设备适配。
+<p>工单应备</p><textarea id=p rows=4>东区,01,F-A,6
+西区,01,F-A,4
+西区,02,F-B,3</textarea>
+<p>实际分装</p><textarea id=q rows=4>东区,01,F-A,4
+西区,01,F-A,6
+西区,02,F-B,3</textarea>
+<button id=go>比较装车记录</button><pre id=out aria-live=polite></pre>只适用于能取得分站或分机组装箱记录的团队。若只有整车合计，不能可靠判断分错站点。示例为虚构记录。
+<script>
+function check(a,b){
+let maps=[new Map(),new Map(),new Map()],counts=[0,0]
+;[a,b].forEach((s,i)=>s.split(/\r?\n/).forEach((line,j)=>{
+if(!line.trim())return
+let p=line.split(/[,，\t]/).map(x=>x.trim()),n=Number(p[3])
+if(p.length!==4||p.some(x=>!x)||!/^\d+$/.test(p[3])||!Number.isSafeInteger(n)||n<=0||!Number.isSafeInteger(counts[i]+n))throw Error((i?'实际':'应备')+'表第'+(j+1)+'行须四列，数量须为正整数且合计不能溢出')
+counts[i]+=n
+;[[p[2]],[p[0],p[2]],p.slice(0,3)].forEach((v,z)=>{let k=JSON.stringify(v),m=maps[z];m.set(k,(m.get(k)||0)+(i?-n:n))})
+}))
+if(!counts[0])throw Error('请先填写应备记录')
+let diff=m=>Array.from(m).filter(([,v])=>v).map(([k,v])=>JSON.parse(k).join(' / ')+'　'+(v>0?'少 ':'多 ')+Math.abs(v)).join('\n')||'一致'
+return '应备 '+counts[0]+'　实际 '+counts[1]+'\n'+maps.map((m,i)=>'\n'+['按物料','按站点和物料','按机组和物料'][i]+'\n'+diff(m)).join('\n')
+}
+const el=id=>document.getElementById(id)
+function run(){try{el('out').textContent=check(el('p').value,el('q').value)}catch(e){el('out').textContent=e.message}}
+el('go').onclick=run;document.oninput=run;run()
+</script></html>
