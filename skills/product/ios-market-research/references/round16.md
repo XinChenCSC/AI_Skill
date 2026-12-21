@@ -1,6 +1,6 @@
 # 第十六轮 · 2026-12-20
 
-[全榜及逐项原始来源](ranking.tsv) · [本轮清单与后续候选](next.md) · [上轮快照](ranking-15.tsv) · [成本公式](economics.md) · [逐项情景](scenarios.tsv) · [价格敏感性](price16.tsv)
+[全榜及逐项原始来源](ranking-16.tsv) · [本轮清单与后续候选](queue16.md) · [上轮快照](ranking-15.tsv) · [成本公式](economics.md) · [逐项情景](scenarios16.tsv) · [价格敏感性](price16.tsv)
 
 ## 决策
 

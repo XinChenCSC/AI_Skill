@@ -15,3 +15,7 @@
 ## 第十六轮
 
 继续扩大调查，复核旧前三及绿植。[结果与来源](../../skills/product/ios-market-research/references/round16.md)。保留原前三，新方向先测跨商场月结。商场买软件不代表摊主愿意再付，价格必须用低价替代品复算。尚未外联或实测续费。
+
+## 第十七轮
+
+[研究与来源](../../skills/product/ios-market-research/references/round17.md) · 增补客供纸离线核对。BoothCheck 升第三，Gloss 已提供备份导出。不要把用户侧订阅算作场馆采购。未外联，下一步测试文件准备和下期复用。

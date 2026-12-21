@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>客户纸张余量核对</title><style>body{background:#f5f4ef;color:#153733;font:17px/1.6 system-ui;max-width:760px;margin:auto;padding:5vw}textarea{width:100%;font:16px/2 monospace;color:#153733;box-sizing:border-box;padding:14px}button{background:#145c52;color:white;font-size:16px;padding:10px 23px;border:0;border-radius:8px}pre{white-space:pre-wrap;padding:1em;background:#dfebe7}</style>
+<small>17 / 离线试验 · 虚构样本</small><h1>交回客户前，还差几张纸？</h1>
+每行一个独立批次。粘贴不带表头的制表符或英文逗号表。均用同规格原纸张数，印成品先人工折回原纸。调机与报废不可重复，未核实的数量留空。只在本页计算。
+<p>客户、规格、批号、收到、调机、合格用纸、其他报废、已退、实盘</p>
+<textarea rows="5" id="sheet" aria-label="批次表">甲,A3,B1,1000,35,800,5,100,50
+乙,A3,B1,500,0,400,0,0,110
+甲,A4,B2,300,5,250,5,40,0</textarea>
+<button id="go">按批核对</button><pre id="result"></pre>正差表示待查短缺，负差表示实盘多出。不能直接认定责任。试用时请记录导出、清洗和复核总耗时。
+<script>
+function check(data){
+let rows=data.trim().split(/\r?\n/).map(s=>s.split(/[,\t]/).map(x=>x.trim())),keys=rows.map(r=>JSON.stringify(r.slice(0,3)))
+return rows.map((r,i)=>{
+let key=r.slice(0,3).join(' / '),nums=r.slice(3)
+if(r.length!==9||r.some(x=>!x)||nums.some(x=>!/^\d{1,10}$/.test(x)))return '行 '+(i+1)+' · 核实字段或数量'
+if(keys.indexOf(keys[i])!==keys.lastIndexOf(keys[i]))return key+' · 批次重复，请先合并'
+let [a,b,c,d,e,f]=nums.map(Number),n=a-b-c-d-e
+return key+' · '+(n<0?'支出超过收到，请复核':('应余 '+n+' · 差 '+(n-f)))
+}).join('\n')}
+const run=()=>document.getElementById('result').textContent=check(document.getElementById('sheet').value)
+document.getElementById('go').onclick=run;run()
+</script></html>
