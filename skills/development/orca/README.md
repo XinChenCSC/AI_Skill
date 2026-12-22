@@ -1,6 +1,6 @@
 # Orca 技能导航
 
-[上游版本](https://github.com/stablyai/orca/tree/a8fe83ed62599a05eb6f77da727bb2ba08c5ebca) · [MIT 许可](LICENSE) · [完整源码](https://github.com/stablyai/orca/archive/a8fe83ed62599a05eb6f77da727bb2ba08c5ebca.zip)
+[上游版本](https://github.com/stablyai/orca/tree/5b10f47377d49440fea3b8f1f1bd50e103b10d03) · [MIT 许可](LICENSE) · [完整源码](https://github.com/XinChenCSC/orca/archive/5b10f47377d49440fea3b8f1f1bd50e103b10d03.zip)
 
 按任务选择下表中的一份说明。使用前确认当前设备已安装 Orca，并具备相应的设备或工单连接。导入技能不会安装应用，也不会授权操作其他工作区。
 
@@ -30,7 +30,9 @@
 
 ## 源码与升级
 
-普通克隆已包含全部技能。需要桌面程序源码时，在技能库外的空目录运行 `git clone --revision=a8fe83ed62599a05eb6f77da727bb2ba08c5ebca --depth 1 https://github.com/stablyai/orca.git`，或使用上方完整源码链接。
+[完整仓库](https://github.com/XinChenCSC/orca) 包含源码、分支、标签和提交历史。[版本记录](source.json) 固定本次核对的提交和源码树。上游后续提交需另行同步。
+
+普通克隆已包含全部技能。需要桌面程序源码时，在技能库外的空目录运行 `git clone --revision=5b10f47377d49440fea3b8f1f1bd50e103b10d03 --depth 1 https://github.com/XinChenCSC/orca.git`，或使用上方完整源码链接。
 
 升级时先检查上游变更和许可证。同步 skills 下的技能以及 resources/native-chat-visuals/skills 下的聊天展示技能，再一起更新 LICENSE、固定版本、导航与来源链接。保留同类工单技能的原始名称，按各自的适用环境选择。
 

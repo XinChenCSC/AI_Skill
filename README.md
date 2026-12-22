@@ -12,7 +12,7 @@
 
 ### 开发与测试
 
-[Orca 技能导航](skills/development/orca/README.md) · [iOS 模拟器](skills/development/orca/orca-emulator/SKILL.md) · [Android 模拟器](skills/development/orca/orca-emulator-android/SKILL.md) · [工作区管理](skills/development/orca/orca-cli/SKILL.md)
+[Orca 完整代码库](https://github.com/XinChenCSC/orca) · [Orca 技能导航](skills/development/orca/README.md) · [iOS 模拟器](skills/development/orca/orca-emulator/SKILL.md) · [Android 模拟器](skills/development/orca/orca-emulator-android/SKILL.md) · [工作区管理](skills/development/orca/orca-cli/SKILL.md)
 
 ### 个人偏好与协作
 
