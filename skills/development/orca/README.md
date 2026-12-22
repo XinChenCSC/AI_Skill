@@ -1,0 +1,37 @@
+# Orca 技能导航
+
+[上游版本](https://github.com/stablyai/orca/tree/a8fe83ed62599a05eb6f77da727bb2ba08c5ebca) · [MIT 许可](LICENSE) · [完整源码](https://github.com/stablyai/orca/archive/a8fe83ed62599a05eb6f77da727bb2ba08c5ebca.zip)
+
+按任务选择下表中的一份说明。使用前确认当前设备已安装 Orca，并具备相应的设备或工单连接。导入技能不会安装应用，也不会授权操作其他工作区。
+
+## 工作区和任务
+
+- [管理工作区与终端 · orca-cli](orca-cli/SKILL.md)
+- [隔离各工作区环境 · orca-per-workspace-env](orca-per-workspace-env/SKILL.md)
+- [分派和回收任务 · orchestration](orchestration/SKILL.md)
+
+## 设备和窗口
+
+- [iOS 模拟器 · orca-emulator](orca-emulator/SKILL.md)
+- [Android 与 adb · orca-emulator-android](orca-emulator-android/SKILL.md)
+- [应用窗口操作 · orca-computer-use](orca-computer-use/SKILL.md)
+
+## 工单
+
+- [已连接的 Jira · jira-tickets](jira-tickets/SKILL.md)
+- [Orca CLI 的 Jira · orca-jira](orca-jira/SKILL.md)
+- [Linear 工单 · linear-tickets](linear-tickets/SKILL.md)
+- [Orca CLI 的 Linear · orca-linear](orca-linear/SKILL.md)
+
+## 扩展和展示
+
+- [开发插件 · orca-plugin-authoring](orca-plugin-authoring/SKILL.md)
+- [聊天内图表 · orca-chat-visuals](orca-chat-visuals/SKILL.md)
+
+## 源码与升级
+
+普通克隆已包含全部技能。需要桌面程序源码时，在技能库外的空目录运行 `git clone --revision=a8fe83ed62599a05eb6f77da727bb2ba08c5ebca --depth 1 https://github.com/stablyai/orca.git`，或使用上方完整源码链接。
+
+升级时先检查上游变更和许可证。同步 skills 下的技能以及 resources/native-chat-visuals/skills 下的聊天展示技能，再一起更新 LICENSE、固定版本、导航与来源链接。保留同类工单技能的原始名称，按各自的适用环境选择。
+
+兼容性说明：orca-chat-visuals 的上游 user-invocable 标记移到 metadata 保留。Codex 不会据此限制调用，仅在具备 Orca 聊天环境时使用。其余技能保留上游文件内容。
