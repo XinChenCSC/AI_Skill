@@ -24,7 +24,7 @@ description: 为全球个人开发者研究 iOS 小工具和订阅机会，核�
 
 - [工料单周结](assets/TicketCheck.html) 分开签收、批准、开票和收款状态。不同项目的超额与缺额不可互相抵销。
 
-- [混箱核对](assets/MixedPO.html) 测多采购单同款短收。无法推断归属时保留未分配数量，测导出、清洗和人工分配总时间。
+- [混箱核对](assets/MixedPO.html) 测多采购单同款短收。无法推断归属时保留未分配数量，测导出、清洗和人工分配总时间。分开记录订购、装箱声明和实收。用同一组数据分别模拟分批到货与全部交付，前者只核查已声明装箱且实际短收的部分。识别测试逐行对照原图，另记漏行、重复行和人工修正用时。
 
 - [BatchCheck](assets/BatchCheck.html) 对照订单和到货、设计和产出。当地浏览器打开，用一单四列的匿名表格测试。相同键累加，尺寸与纹向须一致，不自动转单位。比较 [免费通用工具](https://officeskillset.com/compare-inventory-quantities/) 后再判断独立付费价值。
 - [CartonCheck](assets/CartonCheck.html) 验证房间逐项与合并订货取整。仅供估算，不代替排版或专业确认。
