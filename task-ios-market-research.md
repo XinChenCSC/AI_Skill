@@ -1,6 +1,6 @@
 # iOS 独立开发选品
 - 状态　第十七轮后选择 OrderCheck，已通过 iOS 编译和模拟器样例核对。
-- 更新　2026-12-21
+- 更新　2026-12-25 · [本地回归与样例图片测试通过](daily/2026-12-25/README.md)
 - 目标　全球 iOS 实用工具，个人低维护，持续订阅，月净目标 3,000 美元。
 - 已确认　[第十七轮](skills/product/ios-market-research/references/round17.md) 共243项，前三为混箱、工料单、古董摊主月结。
 - 下一步　按[验证记录](daily/2026-12-21/README.md)用真机实拍，检查扫码、单据漏行和分批收货报告。保留[选品研究](skills/product/ios-market-research/SKILL.md)。
