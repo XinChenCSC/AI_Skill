@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>午后 · 风格盲测</title>
+<style>*{box-sizing:border-box}body{background:#f2f2ea;color:#193f39;font:16px/1.6 system-ui;margin:0}main{width:min(92%,540px);margin:24px auto}small{letter-spacing:2px;font-weight:bold}h1{font-size:26px;margin:8px 0}article{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 26px #042d2910}section{padding:22px}svg{display:block;width:100%;background:#f8e9d5}button{cursor:pointer;font:inherit;background:white;color:inherit;border:1px solid #9aac9d;border-radius:12px;margin:4px 0;padding:10px 14px}button[aria-pressed=true],.go{background:#15574c;color:white}.go{width:100%;padding:14px}button:disabled{opacity:.38}p{margin:8px 0 14px}label{display:flex;justify-content:space-between;align-items:center;gap:4px}footer{font-size:13px;color:#526961;margin:16px 0}h2{font-size:19px;margin:0 0 5px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}pre{white-space:pre-wrap}</style>
+<main id="root"></main>
+<script>
+const root=document.getElementById('root'),names=['极简矢量','温馨插画','像素','低多边形概念稿','拟物光影概念稿']
+function scene(i){
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
+let a='<svg aria-label="窗边的盆栽与杯子" viewBox="0 0 360 190"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#72afa9"/><stop offset="1" stop-color="#f9e6b6"/></linearGradient><linearGradient id="pot"><stop stop-color="#934938"/><stop offset=".52" stop-color="#e8956b"/><stop offset="1" stop-color="#ffca91"/></linearGradient><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/></filter></defs>'
+let pix=i===2,poly=i===3,real=i===4,warm=i===1
+a+=rect(0,0,360,190,warm?'#f3cfab':'#f3e6ce')+rect(32,0,296,138,i?'url(#sky)':'#bce1d8')
+a+=pix?rect(244,32,32,40,'#fff1be')+rect(240,36,40,32,'#fff1be'):'<circle cx="260" cy="52" r="22" fill="#fff1be"/>'
+a+=path(pix?'M32 100h40v-8h40v-8h32v8h36v12h44v-8h52v-8h52v50H32Z':poly?'M32 98L114 69L190 105L285 76L328 92V138H32Z':'M32 100Q92 44 185 102Q285 53 328 91V138H32Z','#74a99a')
+a+=rect(173,0,12,137,'#fff3dc')+rect(0,136,360,54,real?'#d49764':'#e4b27f')
+if(real||warm)a+=path('M44 137L166 137L125 190H3Z M190 137H321L303 190H150Z','#ffdb9e')
+a+=rect(68,156,98,8,'#b87a59',pix?0:5)+rect(198,156,70,7,'#b87a59',pix?0:5)+rect(122,59,4,63,'#28664c')
+if(pix)a+=path('M124 112H96V104H84V96H76V80H100V88H112V96H124Z M124 88V72H132V64H148V56H164V72H156V80H140V88Z M124 68H108V60H100V40H116V48H124Z','#276e58')
+else for(let d of(poly?['M124 113L78 97L73 74L110 83Z','M124 89L140 56L165 51L155 78Z','M124 70L99 57L102 32L122 46Z']:['M124 113Q77 113 73 74Q118 73 124 113','M124 89Q119 55 165 51Q165 85 124 89','M124 70Q93 66 102 32Q130 42 124 70']))a+=path(d,'#296c56')
+if(poly||real||warm)a+=path('M124 113L73 74L110 83Z M124 89L165 51L155 78Z M124 70L102 32L122 46Z','#539870')
+a+=path(pix?'M92 116H156V136H152V148H148V160H100V148H96V136H92Z':'M92 116H156L149 160H99Z',real?'url(#pot)':'#cc6b4f')
+if(poly)a+=path('M92 116L149 160H99Z','#ac523d')
+a+=rect(88,111,72,10,'#ec9060',pix?0:3)+rect(251,128,23,23,'#fff1db',pix?0:10)+rect(254,133,14,13,'#dba36d',pix?0:6)+rect(212,120,46,39,'#fff4df',pix?0:8)+rect(215,121,40,5,'#77473a',pix?0:3)
+if(real||poly)a+=path('M212 126L235 158H216Z','#dbcfb9')
+if(warm)a+='<rect width="360" height="190" filter="url(#rough)" opacity=".18"/>'
+return a+'</svg>'
+}
+let order=[],answers=[],choice=[],scores=[],start
+function reset(){order=[0,1,2,3,4];for(let i=4;i;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}answers=[];show()}
+function show(){choice='';scores=[];let n=answers.length,i=order[n];root.innerHTML='<small>午后 / '+(n+1)+' · 5</small><h1>饭后有点想抽烟。你会选什么？</h1><article>'+scene(i)+'<section><h2>给自己留一点时间</h2><p>请选择接下来想做的事。</p><div class="row">'+['走一走','玩一局','先离开'].map(v=>'<button onclick="pick(this)">'+v+'</button>').join('')+'</div></section></article><p id="msg">先凭第一印象选一项，再评价画面。</p><div id="votes" hidden></div><footer>本地匿名原型 · 不联网，不收集身份或健康资料。所有选项均为模拟，未提供实际游戏。</footer>';start=performance.now()}
+let ms
+function pick(b){if(!choice)ms=Math.round(performance.now()-start);choice=b.textContent;for(let x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);document.getElementById('msg').textContent='按画面打分，1 为最低，5 为最高。';let v=document.getElementById('votes');if(!v.hidden)return;v.hidden=false;v.innerHTML=['愿意再打开','适合成年人','看着放松'].map((q,j)=>'<label>'+q+'<span>'+[1,2,3,4,5].map(s=>'<button onclick="vote(this,'+j+','+s+')">'+s+'</button>').join('')+'</span></label>').join('')+'<button class="go" id="next" disabled onclick="next()">继续</button>'}
+function vote(b,j,s){scores[j]=s;for(let x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);document.getElementById('next').disabled=scores.filter(Boolean).length!==3}
+function next(){answers.push([answers.length+1,names[order[answers.length]],choice,ms,...scores]);if(answers.length<5){show();window.scrollTo(0,0);return}root.innerHTML='<h1>本次体验记录</h1><p>顺序为再打开、成人适配、放松感。点击用时受阅读和顺序影响。</p>'+answers.map(x=>'<p>'+x[1]+' · '+x.slice(4).join(' / ')+' · '+x[2]+'</p>').join('')+'<button class="go" onclick="save()">保存本次 CSV</button><button onclick="reset()">清空并换人</button><footer>仅供早期概念比较。后三种均为矢量模拟，不能验证真实像素动画、3D渲染或照片质感。</footer>'}
+function save(){let b=new Blob(['\ufeff顺序,风格,动作,首次点击毫秒,再打开,成人适配,放松感\n'+answers.map(x=>x.join(',')).join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='style-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+reset()
+</script>
