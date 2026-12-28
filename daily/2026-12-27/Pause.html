@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>留一刻 · 场景试用</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3ec;color:#183e39;font:17px/1.7 system-ui;margin:0}main{max-width:510px;margin:4vh auto;padding:24px}header,footer{display:flex;justify-content:space-between;align-items:center}article{background:#fffefa;padding:26px;border-radius:26px;margin:22px 0;box-shadow:0 12px 36px #173c3510}h1{line-height:1.35;font-size:27px}small,footer{font-size:13px;color:#49635e}button{font:inherit;padding:13px 16px;border:0;background:#e4eee7;color:#143f37;border-radius:14px;width:100%;margin:6px 0;cursor:pointer;text-align:left}button:hover,button:focus-visible{outline:2px solid #278272}button:first-of-type{background:#15594f;color:white}header button,footer button{width:auto!important;font-size:13px!important;background:transparent!important;color:#215c53!important;padding:7px}b{letter-spacing:2px}blockquote{border-left:4px solid #e9aa60;margin:20px 0;padding:10px 16px;background:#fff5e4}p{margin:15px 0}#note{font-size:13px}
+</style>
+<main><header><b>◒　留一刻</b><button onclick="home()">返回首页</button></header><article id="box"></article>
+<small>成人产品测试 · 请勿在驾驶中使用。不会联网或收费。仅本地保存分组、场景、选择与时间。演练不计入真实复用。</small>
+<footer><button onclick="downloadLog()">导出本机记录</button><button onclick="clearLog()">清除本机记录</button></footer><div id="note"></div></main>
+<script>
+const box=document.querySelector('#box'),note=document.querySelector('#note'),key='pause-v1'
+const scenes=[
+['饭后有人递烟','同事说：“来一根？一起出去聊聊。”','今天先不抽，我和你出去走走。','我去倒杯水，一会儿聊。','同事把烟收起来了。你可以继续聊天，也可以先离开。'],
+['两局游戏之间','上一局结束了，你习惯性伸手找电子烟。','这局结束，先让手离开桌面。','先不排队，我去接杯水。','下一局可以等。现在可以把手机放下。'],
+['刚喝完咖啡','杯子空了，手还在找以前的东西。','我把杯子洗了再说。','先换个位置，看看窗外。','给这杯咖啡换一个结尾。']]
+let data,trial,scene,session
+function reset(){return {arm:Math.random()<.5?'文字':'互动',events:[]}}
+try{data=JSON.parse(localStorage.getItem(key))||reset()}catch{data=reset();note.textContent='此浏览器仅支持本次记录。'}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{note.textContent='无法持久保存，请在关闭前导出。'}}
+function log(action,value=''){data.events.push({time:new Date().toISOString(),session,trial,scene,arm:data.arm,action,value});save()}
+function screen(label,title,body,buttons){box.innerHTML='<small>'+label+'</small><h1>'+title+'</h1>'+body;for(const [text,fn] of buttons){let b=document.createElement('button');b.textContent=text;b.onclick=fn;box.append(b)}}
+function home(){screen('现在 · 先选一种','你想怎样开始？','<p>不用打卡，也不用从头计算。</p>',[['现在想抽',()=>choose(false)],['只是看看 · 演练',()=>choose(true)]])}
+function choose(t){trial=t;screen('发生了什么','选一个接近的场景','',scenes.map((s,i)=>[s[0],()=>start(i)]))}
+function start(i){scene=i;session=Date.now();log('开始');let [name,p,a,b,end]=scenes[i];let actions=data.arm==='文字'?[['看完了',()=>finish('文字')]]:[[a,()=>reply(a,end)],[b,()=>reply(b,end)]]
+screen(name,'先停一下','<blockquote>'+p+'</blockquote>'+(data.arm==='文字'?'<p>'+a+'</p><p>'+b+'</p><p>'+end+'</p>':''),[...actions,['更想抽了，退出',()=>finish('不适')],['跳过',()=>finish('跳过')]])}
+function reply(a,end){log('选择',a);screen('下一步','按你的节奏来','<blockquote>'+a+'</blockquote><p>'+end+'</p>',[['到这里就好',()=>finish('互动')],['更想抽了，退出',()=>finish('不适')]])}
+function finish(v){log('结束',v);if(v==='不适'||v==='跳过')return home();screen('可跳过','下次还想用吗？','<p>回答只表示意向，随时可以关掉页面。</p>', ['愿意','不愿意','不确定','不回答'].map(a=>[a,()=>{log('意向',a);home()}]))}
+function downloadLog(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='pause-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function clearLog(){if(confirm('清除本机记录并重新分组？')){data=reset();save();home()}}
+save();home()
+</script></html>
