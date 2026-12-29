@@ -1,5 +1,7 @@
 # 2026-12-29
 
+加入 [Muse-tan 适配技能](../../skills/development/muse-tan/SKILL.md)。[上游](https://github.com/nyanshiba/muse-tan/tree/52619956593c0ad99b9024ac7f564bed973b4528)是组件集合。已验证公开 X 单帖读取、合成 Instagram HTML 解析和 PDF 往返；公开接口可能返回不可用。未开启邮箱监控或后台轮询。
+
 部署 [Prompt Optimizer 桌面版](https://github.com/linshenkx/prompt-optimizer/releases/tag/v2.19.4)，新增[本地提示词优化技能](../../skills/development/prompt-optimizer/SKILL.md)。通过官方 MCP 复用桌面模型。连接检查和推理验收分开，运行途中关闭连接可能中断本地任务。
 
 使用合成会议笔记需求完成端到端优化。若应用先于客户端超时，单纯延长外层等待可能无效。此次在确认本地模型支持后调整推理参数，复测返回优化稿。输出示例的格式与原始要求仍需独立检查。

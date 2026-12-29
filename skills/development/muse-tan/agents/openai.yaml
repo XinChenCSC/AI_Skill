@@ -1,0 +1,4 @@
+interface:
+  display_name: "Muse-tan"
+  short_description: "读取公开 X 帖子和作者串、Instagram 单帖及 iOS PDF"
+  default_prompt: "使用 $muse-tan 读取我给的公开帖子或本地文档，注明来源与缺失内容。"

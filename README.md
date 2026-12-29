@@ -12,6 +12,8 @@
 
 ### 开发与测试
 
+[Muse-tan · X 帖子、Instagram 单帖和 iOS PDF](skills/development/muse-tan/SKILL.md)
+
 [Prompt Optimizer · 本地优化提示词和验证模型连接](skills/development/prompt-optimizer/SKILL.md)
 
 [Orca 完整代码库](https://github.com/XinChenCSC/orca) · [Orca 技能导航](skills/development/orca/README.md) · [克隆验收](skills/development/orca/README.md#克隆验收) · [分叉同步](skills/development/orca/README.md#分叉同步) · [iOS 模拟器](skills/development/orca/orca-emulator/SKILL.md) · [Android 模拟器](skills/development/orca/orca-emulator-android/SKILL.md) · [工作区管理](skills/development/orca/orca-cli/SKILL.md)
