@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Optimizer"
+  short_description: "启动桌面提示词优化器，选择模式并对比优化前后输出的质量"
+  default_prompt: "使用 $prompt-optimizer 帮我改进提示词，并给出可复现的对照测试。"
